@@ -1,31 +1,31 @@
-# The command that runs the program. If the interpreter field is set, it will have priority and this run command will do nothing
+# Команда, запускающая программу. Если поле интерпретатора задано, она будет иметь приоритет, и эта команда запуска ничего не сделает.
 run = "python3 main.py"
 
-# The primary language of the repl. There can be others, though!
+# Основной язык и файл запускающий программу
 language = "python3"
 entrypoint = "main.py"
-# A list of globs that specify which files and directories should
-# be hidden in the workspace.
+# Список шаблонов, определяющих, какие файлы и каталоги следует скрыть в рабочей области.
 hidden = ["venv", ".config", "**/__pycache__", "**/.mypy_cache", "**/*.pyc"]
 modules = ["python-3.10"]
 
-# Specifies which nix channel to use when building the environment.
+# Указывает, какой канал nix следует использовать при создании среды.
 [nix]
 channel = "stable-22_11"
 packages = ["gdb"]
 
 [env]
 
-# Enable unit tests. This is only supported for a few languages.
+# Включает модульные тесты на языке Python
 [unitTest]
 language = "python3"
 
-# These are the files that need to be preserved when this 
-# language template is used as the base language template
-# for Python repos imported from GitHub
+# Это файлы, которые необходимо сохранить при использовании данного 
+# языкового шаблона в качестве базового языкового шаблона для 
+# репозиториев Python, импортируемых из GitHub.
 [gitHubImport]
 requiredFiles = [".replit", "replit.nix", ".config", "venv"]
 
+# Параметры запуска программы через терминал
 [deployment]
 run = ["sh", "-c", "python3 main.py"]
 
